@@ -1,0 +1,20 @@
+name: hushy-landing
+region: fra
+static_sites:
+  - name: web
+    github:
+      repo: PinkiNice/hushy-landing
+      branch: main
+      deploy_on_push: true
+    environment_slug: node-js
+    build_command: npm run build
+    output_dir: dist
+    index_document: index.html
+    catchall_document: index.html
+domains:
+  - domain: hushy.art
+    type: PRIMARY
+    zone: hushy.art
+  - domain: www.hushy.art
+    type: ALIAS
+    zone: hushy.art
