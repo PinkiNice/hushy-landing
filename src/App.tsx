@@ -36,34 +36,34 @@ const WAVE = [
 const REASONS: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: FeatherIcon,
-    title: "Breath, not synthesis",
-    text: "A pause before the important word. A smile you can hear. Things a model imitates, a person simply does.",
+    title: "You can hear the breath",
+    text: "A reader pauses before the important word, and you can hear when they smile.",
   },
   {
     icon: HourglassIcon,
     title: "Under five minutes",
-    text: "Voices from our pool are online and waiting. Your text is picked up the moment it arrives.",
+    text: "Your text goes to every reader online at that moment, and the first one free records it.",
   },
   {
     icon: AudioLinesIcon,
     title: "One voice, every line",
-    text: "Long text read by several people still sounds like one voice: each take is gently carried into the timbre you chose.",
+    text: "Pick a target voice, and the reader's recording is converted into it, so every note sounds like the same person.",
   },
   {
     icon: LockKeyholeIcon,
-    title: "Quiet by design",
-    text: "You and the reader never meet. Everything passes through hushy, and every voice is hand-picked and verified.",
+    title: "Private, vetted readers",
+    text: "You and the reader never meet. Everything passes through hushy, and every reader joins only after we review a voice sample.",
   },
 ]
 
 const STEPS = [
   {
     title: "Top up with Stars",
-    text: "Open the bot and add Telegram Stars to your balance. No cards, no sign-up forms.",
+    text: "Open the bot and add Telegram Stars to your balance; there's nothing to sign up for.",
   },
   {
     title: "Send your words",
-    text: "Paste the text, pick a voice, add a hint of mood — tender, playful, solemn.",
+    text: "Paste the text, see the price, and pick a voice.",
   },
   {
     title: "Hear it back",
@@ -127,7 +127,7 @@ function VoiceNote() {
         <span className="text-xs text-muted-foreground tabular-nums">0:09</span>
       </div>
       <p className="text-xs text-muted-foreground">
-        Recorded by a real voice · delivered 3 min 12 s later
+        Recorded by a hushy reader · delivered 3 min 12 s later
       </p>
     </div>
   )
@@ -255,8 +255,8 @@ export function App() {
               </h1>
               <p className="max-w-xl text-lg text-pretty text-muted-foreground">
                 Send a text, and a real person reads it with breath, warmth and
-                intention. Not a model pretending. Your voice note arrives in
-                Telegram in under five minutes.
+                intention. Your voice note arrives in Telegram in under five
+                minutes.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
                 <BotButton label="Hear it in Telegram" />
@@ -285,7 +285,7 @@ export function App() {
           <SectionTitle
             id="why"
             eyebrow="Why a human"
-            title="Some words should never sound synthetic"
+            title="Every note is read by a person"
           />
           <FadeContent
             effect="mist"
@@ -342,7 +342,7 @@ export function App() {
               className="flex flex-col items-center gap-5"
             >
               <p className="text-sm text-muted-foreground">
-                Perfect for
+                Order one for
               </p>
               <div className="flex max-w-3xl flex-wrap justify-center gap-2">
                 {MOMENTS.map((m) => (
@@ -390,7 +390,7 @@ export function App() {
                   "About 10 Telegram Stars per 100 characters",
                   "Up to 1,000 characters in one request",
                   "Top up once, spend per request — no subscription",
-                  "Not delivered within the time limit? Your Stars return to your balance",
+                  "If no one records it within five minutes, your Stars return to your balance",
                 ].map((line) => (
                   <li key={line} className="flex gap-3">
                     <SparklesIcon className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -450,7 +450,9 @@ export function App() {
               speed={4}
             />
             <br />
-            <span className="italic text-primary">We'll find the voice.</span>
+            <span className="italic text-primary">
+              A real person will read it back.
+            </span>
           </h2>
           <BotButton label="Open @hushhy_bot" />
         </section>
