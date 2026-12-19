@@ -1,15 +1,16 @@
 import {
   ArrowDownIcon,
   AudioLinesIcon,
-  BotIcon,
   FeatherIcon,
   HourglassIcon,
+  LayersIcon,
   LockKeyholeIcon,
   MicIcon,
   PlayIcon,
   SendIcon,
   SparklesIcon,
   StarIcon,
+  WorkflowIcon,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
@@ -36,50 +37,49 @@ const WAVE = [
 const REASONS: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: FeatherIcon,
-    title: "You can hear the breath",
-    text: "A reader pauses before the important word, and you can hear when they smile.",
+    title: "Pauses, laughs, names",
+    text: "A performer pauses before the important word, laughs in the right place and says the fan's name the way a person would.",
+  },
+  {
+    icon: AudioLinesIcon,
+    title: "One voice per persona",
+    text: "Every take is converted into the voice you picked for that persona, so she sounds the same in every note, whoever performed it.",
   },
   {
     icon: HourglassIcon,
     title: "Under five minutes",
-    text: "Your text goes to every reader online at that moment, and the first one free records it.",
-  },
-  {
-    icon: AudioLinesIcon,
-    title: "One voice, every line",
-    text: "Pick a target voice, and the reader's recording is converted into it, so every note sounds like the same person.",
+    text: "Your script goes to every performer online at that moment, and the first one free records it.",
   },
   {
     icon: LockKeyholeIcon,
-    title: "Private, vetted readers",
-    text: "You and the reader never meet. Everything passes through hushy, and every reader joins only after we review a voice sample.",
+    title: "Private on both sides",
+    text: "Performers see the script and nothing else: not your accounts, your personas or your fans. Every performer joins only after we review a voice sample.",
   },
 ]
 
 const STEPS = [
   {
-    title: "Top up with Stars",
-    text: "Open the bot and add Telegram Stars to your balance; there's nothing to sign up for.",
+    title: "Give each persona a voice",
+    text: "Pick a voice for every persona from the hushy voice library, and top up one balance with Telegram Stars.",
   },
   {
-    title: "Send your words",
-    text: "Paste the text, see the price, and pick a voice.",
+    title: "Send the script",
+    text: "Order from the bot, or let your AI agents order over MCP with a note on tone and pace.",
   },
   {
-    title: "Hear it back",
-    text: "A real person records it. The voice note lands in your chat within minutes.",
+    title: "Post the file",
+    text: "A real performer records it in the persona's voice. You get the audio file back, ready for the DMs.",
   },
 ]
 
 const MOMENTS = [
-  "a love note",
-  "a bedtime story",
-  "a birthday wish",
-  "an apology",
-  "a toast",
-  "a character's line",
-  "an honest ad read",
-  "a voice for your AI agent",
+  "a welcome for a new subscriber",
+  "a good-morning note",
+  "a thank-you for a tip",
+  "a reply with the fan's name",
+  "a teaser for new content",
+  "a check-in with a quiet fan",
+  "a custom request",
 ]
 
 function BotButton({ label }: { label: string }) {
@@ -108,8 +108,11 @@ function VoiceNote() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-3 rounded-3xl border border-border bg-card/70 p-4 text-left shadow-[0_0_80px_-20px] shadow-primary/40 backdrop-blur-md">
       <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-secondary px-4 py-2.5 text-sm text-secondary-foreground">
-        “Read it softly, like you're telling a secret: I kept every letter you
-        sent me.”
+        <span className="block text-xs text-muted-foreground">
+          Script for Mia · soft, a little sleepy
+        </span>
+        “Morning, Alex. I saw your message last night and couldn't stop
+        smiling.”
       </div>
       <div className="flex max-w-[90%] items-center gap-3 rounded-2xl rounded-bl-md bg-primary/15 px-3 py-2.5">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -127,7 +130,7 @@ function VoiceNote() {
         <span className="text-xs text-muted-foreground tabular-nums">0:09</span>
       </div>
       <p className="text-xs text-muted-foreground">
-        Recorded by a hushy reader · delivered 3 min 12 s later
+        In Mia's voice · back in 3 min 12 s
       </p>
     </div>
   )
@@ -143,7 +146,10 @@ function SectionTitle({
   id?: string
 }) {
   return (
-    <div className="flex flex-col items-center gap-3 text-center" id={id}>
+    <div
+      className="flex scroll-mt-24 flex-col items-center gap-3 text-center"
+      id={id}
+    >
       <span className="text-xs tracking-[0.3em] text-muted-foreground uppercase">
         {eyebrow}
       </span>
@@ -166,10 +172,16 @@ export function App() {
           </a>
           <div className="hidden items-center gap-6 text-sm text-muted-foreground md:flex">
             <a href="#why" className="transition-colors hover:text-foreground">
-              Why human
+              Why a performer
             </a>
             <a href="#how" className="transition-colors hover:text-foreground">
               How it works
+            </a>
+            <a
+              href="#scale"
+              className="transition-colors hover:text-foreground"
+            >
+              For operators
             </a>
             <a
               href="#pricing"
@@ -237,29 +249,29 @@ export function App() {
                 className="gap-1.5 bg-background/40 backdrop-blur"
               >
                 <SparklesIcon data-icon="inline-start" />
-                Real people · in Telegram · under 5 minutes
+                For AI creators · real performers · under 5 minutes
               </Badge>
               <h1 className="font-heading text-6xl leading-[0.95] font-light md:text-8xl">
                 <BlurText
-                  text="Your words deserve"
+                  text="Your AI models,"
                   animateBy="words"
                   delay={120}
                   className="justify-center lg:justify-start"
                 />
                 <BlurText
-                  text="a real voice."
+                  text="with a human voice."
                   animateBy="words"
                   delay={160}
                   className="justify-center italic text-primary lg:justify-start"
                 />
               </h1>
               <p className="max-w-xl text-lg text-pretty text-muted-foreground">
-                Send a text, and a real person reads it with breath, warmth and
-                intention. Your voice note arrives in Telegram in under five
-                minutes.
+                Send a script, and a real performer records it. We convert the
+                take into your persona's voice and send the file back in under
+                five minutes, for every account you run.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-                <BotButton label="Hear it in Telegram" />
+                <BotButton label="Start in Telegram" />
                 <Button asChild variant="ghost" size="lg">
                   <a href="#how">
                     How it works
@@ -284,8 +296,8 @@ export function App() {
         <section className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-24">
           <SectionTitle
             id="why"
-            eyebrow="Why a human"
-            title="Every note is read by a person"
+            eyebrow="Why a performer"
+            title="Voice notes that sound like someone was there"
           />
           <FadeContent
             effect="mist"
@@ -315,7 +327,7 @@ export function App() {
             <SectionTitle
               id="how"
               eyebrow="How it works"
-              title="Three quiet steps"
+              title="From script to voice note"
             />
             <FadeContent
               effect="mist"
@@ -355,13 +367,56 @@ export function App() {
                   </Badge>
                 ))}
               </div>
-              <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                <BotIcon className="size-4 text-primary" />
-                Works inside your AI assistant too: connect over MCP and ask
-                for a voiceover mid-conversation.
-              </p>
             </FadeContent>
           </div>
+        </section>
+
+        {/* Scale */}
+        <section className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-24">
+          <SectionTitle
+            id="scale"
+            eyebrow="For operators"
+            title="Run ten personas or a hundred"
+          />
+          <FadeContent
+            effect="mist"
+            stagger={0.12}
+            className="grid gap-5 md:grid-cols-2"
+          >
+            <SpotlightCard
+              spotlightColor="rgba(246, 201, 212, 0.18)"
+              className="flex h-full flex-col gap-4 rounded-3xl border border-border bg-card/60 p-8"
+            >
+              <LayersIcon className="size-5 text-primary" />
+              <h3 className="font-heading text-3xl">
+                One balance, every account
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Every order names its own voice, so all your personas share one
+                balance and one key. Orders run in parallel across the
+                performers online, and each one is priced and refunded on its
+                own.
+              </p>
+            </SpotlightCard>
+            <SpotlightCard
+              spotlightColor="rgba(230, 201, 255, 0.16)"
+              className="flex h-full flex-col gap-4 rounded-3xl border border-border bg-card/60 p-8"
+            >
+              <WorkflowIcon className="size-5 text-primary" />
+              <h3 className="font-heading text-3xl">
+                Plugs into your AI workflow
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Get a key with{" "}
+                <code className="rounded bg-muted px-1.5 py-0.5 text-foreground">
+                  /token
+                </code>{" "}
+                and connect Claude or any MCP client. Your agents can order a
+                voice note with direction, check its status and fetch the audio
+                link, without anyone opening Telegram.
+              </p>
+            </SpotlightCard>
+          </FadeContent>
         </section>
 
         {/* Pricing */}
@@ -411,7 +466,7 @@ export function App() {
             <SpotlightCard
               id="voices"
               spotlightColor="rgba(230, 201, 255, 0.16)"
-              className="flex flex-col items-center justify-between gap-8 rounded-3xl border border-border bg-gradient-to-br from-card/80 to-secondary/40 p-8 md:flex-row md:p-12"
+              className="flex scroll-mt-24 flex-col items-center justify-between gap-8 rounded-3xl border border-border bg-gradient-to-br from-card/80 to-secondary/40 p-8 md:flex-row md:p-12"
             >
               <div className="flex max-w-xl flex-col gap-3 text-center md:text-left">
                 <span className="text-xs tracking-[0.3em] text-muted-foreground uppercase">
@@ -421,12 +476,12 @@ export function App() {
                   Have a voice people remember?
                 </h2>
                 <p className="text-muted-foreground">
-                  hushy is a small, closed circle of readers. Send a sample
+                  hushy is a small, closed circle of performers. Send a sample
                   recording to the bot with{" "}
                   <code className="rounded bg-muted px-1.5 py-0.5 text-foreground">
                     /join
                   </code>
-                  , and read for people when you're online — straight from
+                  , then take scripts whenever you're online, straight from
                   Telegram.
                 </p>
               </div>
@@ -451,7 +506,7 @@ export function App() {
             />
             <br />
             <span className="italic text-primary">
-              A real person will read it back.
+              A real person reads it in your persona's voice.
             </span>
           </h2>
           <BotButton label="Open @hushhy_bot" />
@@ -463,7 +518,7 @@ export function App() {
           <span className="font-heading text-lg text-foreground italic">
             hushy
           </span>
-          <span>Real human voices, delivered in Telegram.</span>
+          <span>Human voice notes for AI creators.</span>
           <span>© 2026 hushy.art</span>
         </div>
       </footer>
